@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EcoFootprint — Professional Single‑File Experience</title>
+    <meta
+      name="description"
+      content="EcoFootprint — professional, single-file website. Accessible, responsive, and production-grade HTML/CSS/JS (no frameworks)."
+    />
+    <meta name="theme-color" content="#052027" />
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar" role="banner" aria-label="Topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🌿</div>
+        <div>
+          <div class="title">EcoFootprint</div>
+          <div class="tag">Measure · Reduce · Delight</div>
+        </div>
+      </div>
+
+      <nav class="site-nav" role="navigation" aria-label="Primary">
+        <a href="#home" data-route="home" aria-current="page">Home</a>
+        <a href="#calculator" data-route="calculator">Calculator</a>
+        <a href="#tips" data-route="tips">Tips</a>
+        <a href="#blog" data-route="blog">Blog</a>
+        <a href="#quiz" data-route="quiz">Quiz</a>
+        <a href="#about" data-route="about">About</a>
+      </nav>
+
+      <div class="controls">
+        <button
+          id="themeToggle"
+          class="icon-btn"
+          aria-pressed="false"
+          title="Toggle theme"
+        >
+          🌓
+        </button>
+      </div>
+    </header>
+
+    <div id="pageTransition" class="page-transition" aria-hidden="true"></div>
+
+    <main class="app container" id="app" role="main">
+      <section
+        id="page-home"
+        class="page active"
+        data-title="Home — EcoFootprint"
+      >
+        <div class="hero">
+          <div class="hero-card">
+            <div class="eyebrow">Practical • Measured • Beautiful</div>
+            <h1 class="h1">
+              EcoFootprint — measure your impact with clarity and style
+            </h1>
+            <p class="lead">
+              with our professional website, you can calculate your eco
+              footprint, know about evidence-based tips, or give an eco-themed
+              quiz.
+            </p>
+
+            <div class="cta-row">
+              <a
+                class="btn primary"
+                data-nav="#calculator"
+                href="#calculator"
+                style="text-decoration: none"
+                >Estimate your footprint</a
+              >
+              <a
+                class="btn"
+                data-nav="#tips"
+                href="#tips"
+                style="text-decoration: none"
+                >Quick tips</a
+              >
+            </div>
+
+            <div style="margin-top: 18px" class="grid-3">
+              <div class="card">
+                <strong>Micro-Actions</strong>
+                <div class="muted">Small changes you can do today.</div>
+              </div>
+              <div class="card">
+                <strong>Energy Insights</strong>
+                <div class="muted">Understand and reduce consumption.</div>
+              </div>
+              <div class="card">
+                <strong>Beautiful Data</strong>
+                <div class="muted">Visuals that help decisions.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="visual-wrap" aria-hidden="true">
+            <div class="blob a" id="blobA"></div>
+            <div class="blob b" id="blobB"></div>
+
+            <svg
+              class="orbit-svg"
+              viewBox="0 0 400 400"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="lg" x1="0" x2="1">
+                  <stop offset="0" stop-color="#20c997" />
+                  <stop offset="1" stop-color="#60a5fa" />
+                </linearGradient>
+                <filter id="gblur"><feGaussianBlur stdDeviation="6" /></filter>
+              </defs>
+              <circle
+                cx="200"
+                cy="200"
+                r="120"
+                fill="rgba(255,255,255,0.02)"
+                stroke="rgba(255,255,255,0.03)"
+              />
+              <g id="orbitPoints" filter="url(#gblur)"></g>
+              <text
+                x="200"
+                y="204"
+                text-anchor="middle"
+                fill="#eafbf7"
+                font-weight="800"
+                font-size="18"
+              >
+                2.7 tCO₂ / yr
+              </text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="page-calculator"
+        class="page"
+        data-title="Calculator — EcoFootprint"
+      >
+        <div class="hero-card" style="margin-top: 12px">
+          <h2>Footprint Calculator</h2>
+          <p class="muted">
+            Transparent assumptions. Enter your numbers and get an estimate with
+            a clear breakdown.
+          </p>
+
+          <div class="calc-grid" style="margin-top: 12px">
+            <div>
+              <div class="card">
+                <label
+                  >Household members: <strong id="peopleLabel">1</strong></label
+                >
+                <input
+                  id="people"
+                  class="range"
+                  type="range"
+                  min="1"
+                  max="8"
+                  value="1"
+                />
+
+                <label>Car km / week: <strong id="kmLabel">80</strong></label>
+                <input
+                  id="km"
+                  class="range"
+                  type="range"
+                  min="0"
+                  max="3000"
+                  step="5"
+                  value="80"
+                />
+
+                <label
+                  >Meat meals / week: <strong id="meatLabel">3</strong></label
+                >
+                <input
+                  id="meat"
+                  class="range"
+                  type="range"
+                  min="0"
+                  max="21"
+                  value="3"
+                />
+
+                <label
+                  >Electricity kWh / month:
+                  <strong id="elecLabel">250</strong></label
+                >
+                <input
+                  id="elec"
+                  class="range"
+                  type="range"
+                  min="50"
+                  max="3000"
+                  step="10"
+                  value="250"
+                />
+
+                <div style="margin-top: 12px; display: flex; gap: 8px">
+                  <button id="estimateBtn" class="btn primary">Estimate</button>
+                  <button id="resetBtn" class="btn">Reset</button>
+                </div>
+
+                <details style="margin-top: 12px">
+                  <summary>Advanced assumptions</summary>
+                  <div class="muted" style="margin-top: 8px">
+                    Transport: 0.2 kg CO₂ per car km. Electricity: 0.7 kg CO₂
+                    per kWh. Meat meal: 2 kg CO₂. Baseline per person: 1.5
+                    tCO₂/yr. These are illustrative values; use local factors
+                    where available.
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <div>
+              <div class="card">
+                <div class="muted">Estimated annual footprint</div>
+                <div class="result" id="resultVal">— tCO₂e / yr</div>
+                <div class="muted" id="breakdown">—</div>
+                <canvas
+                  id="sparkline"
+                  width="420"
+                  height="96"
+                  style="
+                    width: 100%;
+                    height: 96px;
+                    margin-top: 12px;
+                    border-radius: 8px;
+                  "
+                ></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-tips" class="page" data-title="Tips — EcoFootprint">
+        <div style="margin-top: 12px">
+          <h2>Tips</h2>
+          <div class="grid-3" style="margin-top: 12px">
+            <div class="card">
+              Grow a windowsill herb garden.
+              <div class="muted">Fresh herbs, fewer store trips.</div>
+            </div>
+            <div class="card">
+              Choose secondhand clothing.
+              <div class="muted">
+                Extends life and reduces embodied emissions.
+              </div>
+            </div>
+            <div class="card">
+              Insulate your home.
+              <div class="muted">Big reductions in heating energy.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-blog" class="page" data-title="Blog — EcoFootprint">
+        <div style="margin-top: 12px">
+          <h2>Blog</h2>
+          <div id="posts" class="grid-3" style="margin-top: 12px"></div>
+        </div>
+      </section>
+
+      <section id="page-quiz" class="page" data-title="Quiz — EcoFootprint">
+        <div style="margin-top: 12px">
+          <h2>EcoFootprint Quiz</h2>
+          <p class="muted">
+            Focused on the practical footprint of household choices: energy,
+            transport, diet, waste.
+          </p>
+          <div id="quizArea" class="card" style="margin-top: 12px"></div>
+        </div>
+      </section>
+
+      <section id="page-about" class="page" data-title="About — EcoFootprint">
+        <div style="margin-top: 12px">
+          <h2>Developers</h2>
+          <div class="muted">
+            <div class="face">
+              <img src="./jeetesh.png" id="jeetesh" alt="Jeetesh Vasisth" />
+              <span>Jeetesh Vasisth</span>
+            </div>
+            <div class="fae">
+              <img src="./saion.jpg" id="saion" alt="Saion Gupta" />
+              <span>Saion Gupta</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div
+      id="lightbox"
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+    >
+      <button
+        id="closeLightbox"
+        class="icon-btn"
+        style="position: absolute; top: 18px; right: 18px"
+      >
+        ✕
+      </button>
+      <img id="lightboxImg" src="" alt="" />
+    </div>
+
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
